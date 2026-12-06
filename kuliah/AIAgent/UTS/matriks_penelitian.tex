@@ -1,0 +1,257 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[landscape,margin=1.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\textbf{Matriks Analisis Studi Kasus Teknologi AI Agent}\\
+\large Bedah Literatur Makalah Ilmiah Berdasarkan Hasil Penelusuran \textit{Publish or Perish} (Scopus, 2023--2026)\\
+\normalsize Mata Kuliah: AI-Agent \textbar{} Dosen Pengampu: Dr. Agus Komarudin, S.Kom., M.T.}
+\author{Dokumen Pendukung Ujian Tengah Semester (UTS)}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Metodologi Penelusuran dan Seleksi Literatur}
+Data literatur dikumpulkan menggunakan perangkat lunak \textit{Publish or Perish} (PoP) berbasis indeks \textbf{Scopus} (diakses pada 12 November 2026) untuk rentang publikasi tahun 2023--2026, yang tersimpan pada empat berkas hasil penelusuran (\texttt{PoPCites1.csv}--\texttt{PoPCites4.csv}) dengan total 90 entri artikel:
+\begin{itemize}[noitemsep,leftmargin=1.5em]
+    \item \texttt{PoPCites1.csv} (30 entri): fokus pada agen GUI desktop dan \textit{smartphone} (\textit{computer-use} dan \textit{mobile GUI agents}).
+    \item \texttt{PoPCites2.csv} (15 entri) \& \texttt{PoPCites3.csv} (2 entri): fokus pada \textit{embodied agents} dan perencanaan tugas pada lingkungan terbuka (\textit{open-world} / Minecraft).
+    \item \texttt{PoPCites4.csv} (43 entri): fokus pada agen \textit{vision-language} terwujud (\textit{embodied VLM}) dan kontrol robotika/simulasi 3D.
+\end{itemize}
+Seleksi difokuskan pada makalah ber-sitasi tinggi (\textit{top-cited}) dari jurnal dan prosiding konferensi bereputasi (\textbf{TMLR, NeurIPS, ICML/PMLR, ACL Findings, EMNLP Findings, ICST, dan ECCV/LNCS}) yang relevan untuk dibedah menggunakan kerangka arsitektur \textbf{PEAS} (\textit{Performance measure, Environment, Actuator, Sensor}) serta ketentuan soal UTS (bentuk lingkungan, sensor, \textit{actuator}, \textit{percept}, otak, cakupan persoalan, cara penalaran, dan contoh cara kerja). Dalam matriks berikut, makalah yang mengusulkan \textbf{arsitektur agen utuh} (Voyager, DEPS, Auto-GUI, DECKARD, DroidAgent, CoCo-Agent, Octopus) dibedakan secara eksplisit dari makalah yang berfokus pada \textbf{benchmark/dataset} (OSWorld, Android in the Zoo).
+
+\clearpage
+\section{Matriks Perbandingan Makalah Ilmiah Terpilih}
+
+\small
+\begin{longtable}{|L{2.3cm}|L{3.1cm}|L{3.1cm}|L{3.5cm}|L{3.4cm}|L{3.5cm}|L{4.0cm}|}
+\hline
+\textbf{Paper, Venue \& Sitasi} & \textbf{Cakupan Persoalan (Problem Domain)} & \textbf{Bentuk Lingkungan (Environment)} & \textbf{Sensor \& Percept} & \textbf{Actuator} & \textbf{Otak (Brain) \& Penalaran} & \textbf{Contoh Cara Kerja (Kasus / Ilustrasi)} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Paper \& Sitasi} & \textbf{Cakupan Persoalan} & \textbf{Lingkungan} & \textbf{Sensor \& Percept} & \textbf{Actuator} & \textbf{Otak \& Penalaran} & \textbf{Contoh Cara Kerja} \\
+\hline
+\endhead
+
+\textbf{Voyager} \newline
+G. Wang et al. \newline
+(TMLR 2024 / arXiv 2023) \newline
+\textit{Sitasi: 213} \newline
+\textit{[PoPCites2]} &
+Eksplorasi dunia terbuka (\textit{open-ended lifelong learning}) dan penguasaan keahlian bertingkat tanpa supervisi manusia. &
+\textbf{Minecraft (Virtual 3D)}: \newline
+Dinamis, stokastik, \textit{partially observable}, ruang kontinu (\textit{continuous space}). &
+\textbf{Sensor}: Antarmuka Mineflayer API pembaca status bot dan dunia sekitar. \newline
+\textbf{Percept}: Teks/JSON koordinat $(X,Y,Z)$, status HP/\textit{hunger}, isi \textit{inventory}, blok/entitas sekitar, serta pesan log/error eksekusi JavaScript. &
+Eksekusi skrip fungsi kontrol JavaScript melalui \textbf{Mineflayer}: navigasi, menambang, menyerang, dan merakit (\textit{crafting}). &
+\textbf{Otak}: GPT-4 dengan 3 komponen utama: \newline
+1. \textit{Automatic Curriculum} \newline
+2. \textit{Skill Library} (vektor db kode terverifikasi) \newline
+3. \textit{Iterative Prompting}. \newline
+\textbf{Penalaran}: Refleksi iteratif berbasis umpan balik lingkungan, \textit{error trace}, dan \textit{self-verification} (modul \textit{Critic}). &
+\textbf{Kasus pembuatan peralatan batu}: \newline
+Kurikulum menargetkan \textit{stone pickaxe} $\to$ percept mendeteksi ketiadaan alat kayu $\to$ \textit{Skill Library} mengambil fungsi dasar menebang kayu $\to$ GPT-4 menyusun kode JS, menguji eksekusi, memperbaiki galat, lalu menyimpan \textit{skill} terverifikasi. \\
+\hline
+
+\textbf{DEPS} \newline
+Z. Wang et al. \newline
+(NeurIPS 2023) \newline
+\textit{Sitasi: 171} \newline
+\textit{[PoPCites2]} &
+Kegagalan perencanaan tugas jangka panjang (\textit{long-horizon}) akibat halusinasi langkah dan ketergantungan prasyarat. &
+\textbf{Minecraft (MineDojo)}: \newline
+Dunia terbuka 3D multi-objek, stokastik, menuntut pemenuhan pohon dependensi tugas bertingkat. &
+\textbf{Sensor}: Observer lingkungan MineDojo (citra RGB, status inventaris, lokasi, bioma, HP). \newline
+\textbf{Percept}: Deskripsi tekstual kondisi objek saat ini, inventaris, status prasyarat, serta catatan kegagalan aksi sebelumnya. &
+\textit{Goal-conditioned low-level policies / controllers} (dipandu MineCLIP) untuk gerak navigasi, arah kamera, menambang, dan \textit{crafting}. &
+\textbf{Otak}: LLM perencana terintegrasi dengan \textit{learnable Goal Selector}. \newline
+\textbf{Penalaran}: Siklus interaktif 4 tahap: \newline
+1. \textit{Describe} (status) \newline
+2. \textit{Explain} (sebab gagal) \newline
+3. \textit{Plan} (revisi rencana) \newline
+4. \textit{Select} (pemeringkatan sub-tujuan paralel berdasar prediksi \textit{horizon} langkah). &
+\textbf{Kasus \textit{crafting} bertingkat (MineDojo)}: \newline
+Saat bahan belum lengkap, \textit{Explain} mendiagnosis material yang kurang $\to$ \textit{Plan} menyusun sub-tujuan paralel $\to$ \textit{Select} memprioritaskan sub-tujuan terdekat/paling mudah dicapai sebelum menuju \textit{crafting table}. \\
+\hline
+
+\textbf{OSWORLD} \newline
+T. Xie et al. \newline
+(NeurIPS 2024) \newline
+\textit{Sitasi: 166} \newline
+\textit{[PoPCites1]} \newline
+\textit{(Benchmark)} &
+Evaluasi terstandar agen multimodal pada 369 tugas komputer dunia nyata lintas aplikasi. \textit{(Fokus benchmark/environment, bukan arsitektur otak baru)}. &
+\textbf{OS Desktop Nyata tervirtualisasi (Ubuntu / Windows / macOS)}: \newline
+Diformalkan sebagai \textit{Goal-Augmented POMDP} (GA-POMDP), dinamis, multi-aplikasi. &
+\textbf{Sensor}: Modul \textit{screenshot} monitor dan parser \textit{OS Accessibility Tree} (AT-SPI/PyWinAuto). \newline
+\textbf{Percept}: Citra RGB layar, hierarki elemen UI (XML), instruksi tugas, serta penandaan \textit{Set-of-Mark} (opsional). &
+Emulasi input antarmuka (\textbf{PyAutoGUI}): gerak kursor, klik kiri/kanan/ganda, \textit{drag-and-drop}, \textit{scroll}, ketikan keyboard, pintasan (\textit{shortcuts}). &
+\textbf{Otak}: Mengevaluasi beragam LLM/VLM baseline (GPT-4V, Claude-3 Opus, Gemini-Pro, Qwen-Max, Llama-3, CogAgent). \newline
+\textbf{Penalaran}: Siklus observasi-aksi berbasis \textit{prompting} standar (citra layar dan/atau \textit{a11y tree}). &
+\textbf{Kasus tugas kantor lintas aplikasi}: \newline
+Instruksi pengolahan spreadsheet di LibreOffice dan ekspor berkas $\to$ agen memetakan elemen UI dari tangkapan layar/\textit{a11y tree} $\to$ eksekusi PyAutoGUI $\to$ skrip evaluator memeriksa kondisi akhir berkas di OS. \\
+\hline
+
+\textbf{Auto-GUI} \newline
+Z. Zhang \& A. Zhang \newline
+(ACL Findings 2024) \newline
+\textit{Sitasi: 45} \newline
+\textit{[PoPCites1]} &
+Ketergantungan agen GUI pada parser XML/HTML atau API aplikasi yang lambat dan rentan gagal (\textit{``You Only Look at Screens''}). &
+\textbf{Antarmuka Smartphone Android (Benchmark AITW)}: \newline
+Dinamis, beragam aplikasi (\textit{web shopping}, pencarian, pengaturan) dengan tata letak visual bervariasi. &
+\textbf{Sensor}: Penangkap layar perangkat (\textit{raw pixel screenshot} tanpa parser XML/DOM). \newline
+\textbf{Percept}: Citra screenshot terkini, instruksi pengguna, serta riwayat berantai aksi lampau (\textit{Chain-of-Action history}). &
+Aksi sentuh dan navigasi layar berbasis koordinat ternormalisasi: \textit{Click/Tap}, \textit{Scroll} (arah), \textit{Type} (teks), \textit{Go Back}, \textit{Go Home}, dan \textit{Task Complete}. &
+\textbf{Otak}: \textit{Vision encoder} beku \textbf{BLIP-2 (ViT)} + decoder bahasa \textbf{T5 / FLAN-T5 / FLAN-Alpaca} dengan fusi lintas-modal. \newline
+\textbf{Penalaran}: \textit{Multimodal Chain-of-Action} (mengaitkan jejak aksi sebelumnya, layar visual kini, dan prediksi aksi berikutnya langsung dari piksel). &
+\textbf{Kasus navigasi \textit{web shopping} (AITW)}: \newline
+Dari piksel layar dan riwayat aksi sebelumnya, encoder visual mengenali kolom pencarian aplikasi belanja $\to$ model memprediksi aksi \textit{Type} beserta koordinat target tanpa membaca pohon XML. \\
+\hline
+
+\textbf{DECKARD} \newline
+K. Nottingham et al. \newline
+(ICML 2023 / PMLR) \newline
+\textit{Sitasi: 44} \newline
+\textit{[PoPCites2]} &
+Ketidakefisienan eksplorasi agen \textit{Reinforcement Learning} (RL) \textit{tabula rasa} pada tugas berhadiah jarang (\textit{sparse-reward}) dan jangka panjang. &
+\textbf{Minecraft (MineDojo)}: \newline
+Lingkungan virtual 3D, stokastik, \textit{open-ended}, menuntut penemuan dependensi \textit{tech tree}. &
+\textbf{Sensor}: Pengamat status MineDojo (observasi visual dan inventaris). \newline
+\textbf{Percept}: Frame visual lingkungan, isi inventaris item, serta status ketercapaian sub-tujuan. &
+Kebijakan RL modular (\textit{modular policies}) untuk tiap sub-tujuan (navigasi, menambang, \textit{crafting}). &
+\textbf{Otak}: Integrasi LLM (\textit{GPT-3 / GPT-4 / Codex} \textit{few-shot}) dengan agen RL modular. \newline
+\textbf{Penalaran}: Siklus \textbf{Dream \& Wake}: (1) \textit{Dream Phase}: LLM menghipotesiskan \textit{Abstract World Model} (graf sub-tujuan); (2) \textit{Wake Phase}: eksekusi RL memverifikasi dan mengoreksi halusinasi LLM. &
+\textbf{Kasus \textit{crafting} item Minecraft}: \newline
+Pada fase \textit{Dream}, LLM menyusun graf prasyarat (kayu $\to$ papan $\to$ tongkat $\to$ alat) $\to$ pada fase \textit{Wake}, agen menjalankan kebijakan RL per node dan merevisi graf jika transisi gagal di dunia nyata. \\
+\hline
+
+\textbf{DroidAgent} \newline
+(Intent-Driven Testing) \newline
+J. Yoon et al. \newline
+(ICST 2024) \newline
+\textit{Sitasi: 43} \newline
+\textit{[PoPCites1]} &
+Keterbatasan pengujian GUI mobile konvensional (klik acak/\textit{monkey testing}) yang gagal menembus alur fungsional semantik. &
+\textbf{Aplikasi Android Nyata / Emulator (Benchmark Themis)}: \newline
+Dinamis, memiliki percabangan logika, form registrasi, dan status lintas layar. &
+\textbf{Sensor}: Ekstraktor UI berbasis modifikasi \textbf{DroidBot} (ADB/\textit{View Hierarchy}), tangkapan layar, serta monitor \textit{Logcat} untuk pelacakan \textit{crash}. \newline
+\textbf{Percept}: Hierarki UI, perubahan status layar pra/pasca-aksi, riwayat memori, dan log sistem. &
+Injektor event GUI via \textbf{DroidBot/ADB} (\textit{tap, input text, swipe, back}) serta ekspor skrip uji otomatis ke \textbf{UIAutomator2}. &
+\textbf{Otak}: Sistem multi-komponen berbasis LLM (\textbf{Planner, Actor, Observer, Reflector}) + memori jangka pendek, jangka panjang, dan spasial. \newline
+\textbf{Penalaran}: \textit{Intent-driven testing}: Planner merancang tugas fungsional $\to$ Actor mengeksekusi $\to$ Observer mengecek perubahan UI $\to$ Reflector mengevaluasi hasil. &
+\textbf{Kasus pengujian alur akun (Themis)}: \newline
+Planner menargetkan skenario ``buat akun lalu login dan tambah teman'' $\to$ Actor mengisi formulir $\to$ memori jangka panjang menyimpan kredensial yang baru dibuat untuk dipakai pada langkah login berikutnya. \\
+\hline
+
+\textbf{CoCo-Agent} \newline
+X. Ma et al. \newline
+(ACL Findings 2024) \newline
+\textit{Sitasi: 32} \newline
+\textit{[PoPCites1]} &
+Persepsi MLLM yang sering melewatkan teks/ikon kecil serta tingginya eror prediksi tipe aksi dan koordinat sekaligus pada GUI mobile. &
+\textbf{Android OS (Benchmark AITW / Mobile)}: \newline
+Dinamis, resolusi beragam, tata letak padat dan transisi halaman asinkron. &
+\textbf{Sensor}: Tangkapan layar (\textit{screenshot}) dan ekstraktor tata letak/teks (\textbf{OCR} \& \textit{View Hierarchy}/XML). \newline
+\textbf{Percept}: Modul \textbf{CEP} (\textit{Comprehensive Environment Perception}) memadukan citra layar ($X_{\mathrm{image}}$), anotasi layout terstruktur ($L$), dan riwayat aksi ($H$). &
+Perintah kontrol smartphone (via ADB): \textit{Click} (koordinat), \textit{Swipe/Scroll}, \textit{Type} (teks), dan navigasi sistem (\textit{Back/Home}). &
+\textbf{Otak}: Comprehensive Cognitive MLLM. \newline
+\textbf{Penalaran}: \textbf{CAP} (\textit{Conditional Action Prediction}) 2 tahap: \newline
+1. Menentukan \textit{jenis aksi} berdasarkan input CEP \newline
+2. Memprediksi \textit{target/koordinat} secara kondisional terhadap jenis aksi tersebut. &
+\textbf{Kasus navigasi pengaturan/pencarian}: \newline
+CEP menggabungkan screenshot dan koordinat OCR (mis.\ \texttt{ICON\_SETTINGS: [0.178, 0.870]}) $\to$ CAP tahap 1 memilih tipe aksi \textit{Click} $\to$ tahap 2 memfokuskan prediksi koordinat ikon secara presisi. \\
+\hline
+
+\textbf{Android in the Zoo} \newline
+J. Zhang et al. \newline
+(EMNLP Findings 2024) \newline
+\textit{Sitasi: 28} \newline
+\textit{[PoPCites1]} \newline
+\textit{(Dataset + CoAT)} &
+Kegagalan berantai (\textit{cascading error}) dan lemahnya pemahaman semantik layar pada navigasi multi-langkah. \textit{(Fokus dataset AitZ \& CoAT)}. &
+\textbf{Smartphone Android (Dataset AitZ)}: \newline
+18.643 pasangan layar-aksi pada 70+ aplikasi (kategori \textit{General, Install, GoogleApps, Single, WebShopping}). &
+\textbf{Sensor}: Screenshot layar (\texttt{.png}/\texttt{.jpg}) serta berkas struktur halaman (\texttt{.html}/XML). \newline
+\textbf{Percept}: Citra layar, deskripsi layar semantik (\texttt{coat\_screen\_desc}), dan riwayat lintasan aksi-hasil. &
+Aksi GUI ternormalisasi $(0,0)$--$(1,1)$: \texttt{CLICK(y,x)}, \textit{scroll}, pengetikan teks, dan navigasi sistem. &
+\textbf{Otak}: MLLM (\textit{GPT-4V/Gemini/Qwen-VL} maupun model 1B hasil \textit{fine-tuning} CoAT). \newline
+\textbf{Penalaran}: \textbf{CoAT} (\textit{Chain-of-Action-Thought}) 4 komponen: \texttt{screen\_desc} $\to$ \texttt{action\_think} $\to$ \texttt{action\_desc} $\to$ \texttt{action\_result}. &
+\textbf{Kasus tugas \textit{WebShopping} (AitZ)}: \newline
+\texttt{screen\_desc} mendeskripsikan beranda aplikasi belanja $\to$ \texttt{action\_think} menalar perlunya pencarian barang $\to$ \texttt{action\_desc} mengetuk kolom cari $\to$ \texttt{action\_result} memverifikasi fokus input dan keyboard muncul. \\
+\hline
+
+\textbf{Octopus} \newline
+J. Yang et al. \newline
+(ECCV 2024 / LNCS 2025) \newline
+\textit{Sitasi: 24} \newline
+\textit{[PoPCites4]} &
+Kesenjangan antara perencanaan bahasa abstrak dengan eksekusi kode kontrol yang terhubung ke persepsi visual 3D. &
+\textbf{OctoVerse} (\textit{OctoGibson} berbasis OmniGibson, \textit{OctoGTA} di GTA-V, \textit{OctoMC} di Minecraft): \newline
+Simulasi 3D interaktif multi-objek dengan status fungsional objek. &
+\textbf{Sensor}: Kamera \textit{egocentric} RGB ($360^\circ$), \textit{bird's-eye view} (BEV), konteks \textit{depth}, serta umpan balik simulator. \newline
+\textbf{Percept}: Citra visual multi-perspektif, instruksi tugas, status inventaris, serta pesan sukses/galat eksekusi kode. &
+\textbf{Kode Python / \textit{Action Primitives}} tingkat tinggi bergantung visi (mis.\ \texttt{moveBot()} dan \texttt{easyGrasp()}), bukan sinyal torsi motor langsung. &
+\textbf{Otak}: VLM (\textbf{CLIP ViT-L/14} + \textbf{MPT-7B} fusi lintas-modal ala Flamingo). \newline
+\textbf{Penalaran}: \textit{Code-as-Action} yang dioptimasi via \textbf{RLEF} (\textit{Reinforcement Learning with Environmental Feedback} menggunakan PPO) dari hasil eksekusi simulator. &
+\textbf{Kasus tugas rumah tangga (\textit{OctoGibson})}: \newline
+Agen membaca gambar egosentris/BEV $\to$ menghasilkan kode Python memanggil \texttt{moveBot()} ke objek referensi lalu \texttt{easyGrasp()} target $\to$ status berhasil/gagal simulator menjadi sinyal pembaruan RLEF. \\
+\hline
+\end{longtable}
+\normalsize
+
+\clearpage
+\section{Rekomendasi Utama untuk Pembuatan Video Presentasi (UTS)}
+Berdasarkan kelengkapan komponen yang disyaratkan pada soal UTS oleh Dr. Agus Komarudin, S.Kom., M.T. (Lingkungan, Sensor, \textit{Actuator}, \textit{Percept}, Otak, Cakupan Persoalan, Cara Penalaran, dan Contoh Cara Kerja), dua alternatif topik terkuat untuk dipilih adalah makalah yang benar-benar mengusulkan \textbf{arsitektur agen utuh} (bukan sekadar \textit{benchmark} seperti OSWorld):
+
+\subsection{Alternatif A (Rekomendasi Utama): Voyager (G. Wang et al.) -- Embodied Lifelong Agent}
+\begin{itemize}[noitemsep]
+    \item \textbf{Keunggulan}: Seluruh komponen PEAS dan mekanisme otak/penalaran dirancang eksplisit di dalam paper, sangat kontras, dan mudah divisualisasikan dalam video maksimal 15 menit karena lingkungan Minecraft familiar bagi audiens.
+    \item \textbf{Pembedahan Inti}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Lingkungan}: Minecraft (dunia 3D \textit{voxel}, stokastik, terbuka, \textit{partially observable}).
+        \item \textbf{Sensor}: Mineflayer API (membaca posisi $(X,Y,Z)$, inventaris, status tubuh, blok/entitas sekitar).
+        \item \textbf{Actuator}: Pemanggilan fungsi kontrol JavaScript melalui Mineflayer.
+        \item \textbf{Percept}: Status data JSON terstruktur serta pesan log/galat \textit{runtime} JavaScript.
+        \item \textbf{Otak}: GPT-4 dengan \textit{Automatic Curriculum} dan \textit{Skill Library} berbasis penyimpanan vektor.
+        \item \textbf{Penalaran}: \textit{Iterative self-prompting} dengan umpan balik lingkungan dan \textit{self-verification} (modul \textit{Critic}).
+    \end{itemize}
+\end{itemize}
+
+\subsection{Alternatif B: CoCo-Agent (X. Ma et al.) atau DroidAgent (J. Yoon et al.) -- Mobile GUI Agent}
+\begin{itemize}[noitemsep]
+    \item \textbf{Keunggulan}: Sangat aplikatif untuk skenario penggunaan \textit{smartphone} sehari-hari sekaligus memiliki arsitektur penalaran khusus (berbeda dengan OSWorld yang lebih tepat diposisikan sebagai \textit{benchmark} evaluator lintas model).
+    \item \textbf{Pembedahan Inti (Contoh: CoCo-Agent)}:
+    \begin{itemize}[noitemsep]
+        \item \textbf{Lingkungan}: Sistem Operasi Android (dinamis, asinkron, tata letak aplikasi beragam).
+        \item \textbf{Sensor}: Pengambil tangkapan layar (\textit{screenshot}) dan ekstraktor layout (OCR / \textit{View Hierarchy} XML).
+        \item \textbf{Actuator}: Perintah kontrol perangkat (ADB: \textit{Click, Swipe, Type, Back/Home}).
+        \item \textbf{Percept}: Modul \textbf{CEP} (gabungan citra layar, anotasi koordinat layout, dan riwayat aksi).
+        \item \textbf{Otak}: Comprehensive Cognitive MLLM.
+        \item \textbf{Penalaran}: \textbf{CAP} (\textit{Conditional Action Prediction}) dua tahap: menentukan jenis aksi lalu mengunci koordinat/target secara kondisional.
+    \end{itemize}
+\end{itemize}
+
+\end{document}

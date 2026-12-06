@@ -1,0 +1,426 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=1.65cm, top=1.75cm, bottom=1.75cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\setlength{\parskip}{4pt}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% Palet warna selaras dengan deck presentasi Voyager Agent AI Minecraft.pdf
+\definecolor{CreamBg}{HTML}{FBF9F5}
+\definecolor{SandTint}{HTML}{F1ECE1}
+\definecolor{Obsidian}{HTML}{161B19}
+\definecolor{InkDark}{HTML}{181C1A}
+\definecolor{MutedText}{HTML}{4A524D}
+\definecolor{EmeraldCore}{HTML}{146B43}
+\definecolor{BlueCore}{HTML}{1E4E68}
+\definecolor{RustAccent}{HTML}{9A3412}
+\definecolor{BorderRule}{HTML}{D5CEC0}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=EmeraldCore,
+    urlcolor=BlueCore,
+    pdftitle={Manuskrip Pemateri Presentasi AI-Agent: Voyager},
+    pdfauthor={Muhamad Yasir Noval, Arya Wijaya, Aji Kartiko Hartanto}
+}
+
+% Header & Footer dokumen cetak / tablet
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedText}\textbf{Manuskrip Pemateri UTS AI-Agent} \textbar{} Studi Kasus: \textit{Voyager (TMLR 2024)}}
+\fancyhead[R]{\small\color{MutedText}Slide Deck: 12 Slide}
+\fancyfoot[L]{\small\color{MutedText}Dosen: Dr. Agus Komarudin, S.Kom., M.T.}
+\fancyfoot[R]{\small\color{MutedText}Halaman \thepage\ dari \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Kotak naskah per slide yang rapi & dapat berpindah halaman secara bersih
+\newtcolorbox{slidescript}[5]{
+    enhanced,
+    colback=white,
+    colframe=#5,
+    colbacktitle=#5,
+    coltitle=white,
+    boxrule=0.9pt,
+    arc=3pt,
+    top=5pt,
+    bottom=5pt,
+    left=10pt,
+    right=10pt,
+    toptitle=4pt,
+    bottomtitle=4pt,
+    before skip=6pt,
+    after skip=6pt,
+    fonttitle=\bfseries\small,
+    title={#1 \hfill {\footnotesize\normalfont #2 \textbar{} #3}}
+}
+
+\newtcolorbox{cuebox}[1][BlueCore]{
+    enhanced,
+    colback=SandTint,
+    colframe=#1,
+    leftrule=3pt,
+    rightrule=0.4pt,
+    toprule=0.4pt,
+    bottomrule=0.4pt,
+    arc=2pt,
+    top=4pt,
+    bottom=4pt,
+    left=8pt,
+    right=8pt,
+    before skip=2pt,
+    after skip=4pt,
+    fontupper=\small\color{InkDark}
+}
+
+\newtcolorbox{transitionbox}{
+    enhanced,
+    colback=CreamBg,
+    colframe=BorderRule,
+    boxrule=0.6pt,
+    arc=2pt,
+    top=3pt,
+    bottom=3pt,
+    left=8pt,
+    right=8pt,
+    before skip=4pt,
+    after skip=0pt,
+    fontupper=\small\color{MutedText}
+}
+
+\newcommand{\cue}[1]{\textbf{\color{BlueCore}[#1]}}
+\newcommand{\keyterm}[1]{\textbf{\color{InkDark}#1}}
+
+\begin{document}
+
+% ==============================================================================
+% HEADER DOKUMEN
+% ==============================================================================
+\begin{tcolorbox}[
+    enhanced,
+    colback=Obsidian,
+    colframe=EmeraldCore,
+    leftrule=4pt,
+    boxrule=0.8pt,
+    arc=4pt,
+    top=12pt,
+    bottom=12pt,
+    left=14pt,
+    right=14pt
+]
+{\raggedright
+{\small\ttfamily\color{white!80!EmeraldCore} MATA KULIAH AI-AGENT \textbar{} NASKAH PRESENTASI VIDEO UTS}\\[4pt]
+{\Large\bfseries\color{white} Manuskrip Pemateri: Bedah Teknologi AI Agent Voyager}\\[4pt]
+{\normalsize\color{white!85!black} Panduan Narasi Lisan, Isyarat Visual, dan Alokasi Waktu Berbasis \texttt{Voyager Agent AI Minecraft.pdf}}\par
+}
+
+\vspace{8pt}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\color{white!75!EmeraldCore}\textbf{Makalah Sumber:} & \color{white} G. Wang et al., \textit{"Voyager: An Open-Ended Embodied Agent with Large Language Models"}, TMLR (2024) \\
+\color{white!75!EmeraldCore}\textbf{Dosen Pengampu:} & \color{white} Dr. Agus Komarudin, S.Kom., M.T. \\
+\color{white!75!EmeraldCore}\textbf{Tim Pemateri:} & \color{white} (1) Muhamad Yasir Noval \textbar{} (2) Arya Wijaya \textbar{} (3) Aji Kartiko Hartanto \\
+\color{white!75!EmeraldCore}\textbf{Target Rekaman:} & \color{white} Video Presentasi Kelompok (Maks. 15 Menit \textbar{} Estimasi Naskah: $\approx$ 12 Menit 50 Detik)
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ==============================================================================
+% PETA PEMBAGIAN TUGAS & CHECKLIST REKAMAN
+% ==============================================================================
+\section*{Panduan Pembagian Waktu \& Persiapan Rekaman}
+
+Dokumen ini dirancang supaya ketiga pemateri dapat berbicara secara bergantian dengan tempo santai ($\approx$ 120 s.d. 130 kata per menit), bahasa ramah bagi pendengar awam, namun tetap presisi menjawab seluruh butir penilaian UTS (kualitas isi, visual, dan audio).
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}c l c c X@{}}
+\toprule
+\textbf{Bagian} & \textbf{Pemateri} & \textbf{Cakupan Slide} & \textbf{Durasi} & \textbf{Fokus Materi \& Rubrik UTS} \\
+\midrule
+1 & \textbf{Muhamad Yasir Noval} & Slide 1 s.d. 4 & 04:00 & Pembukaan, studi kasus ilmiah, analogi awam, cakupan persoalan (\#4), peta arsitektur besar. \\
+2 & \textbf{Arya Wijaya} & Slide 5 s.d. 8 & 04:35 & Arsitektur 5 pilar (\#3A s.d. \#3E: Lingkungan, Sensor, Actuator, Percept, Otak) dan cara penalaran (\#5). \\
+3 & \textbf{Aji Kartiko Hartanto} & Slide 9 s.d. 12 & 04:15 & Contoh nyata cara kerja (\#6: Fig. 5, Fig. 3, Fig. 10), evaluasi paper, keterbatasan, penutup. \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total Estimasi Durasi}} & \textbf{12 Slide} & \textbf{12:50} & Tersisa cadangan $\approx$ 2 menit 10 detik sebelum batas 15 menit. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cuebox}[EmeraldCore]
+\textbf{Catatan Teknis Audio \& Visual Sebelum Mulai Merekam:}
+\begin{itemize}[noitemsep, leftmargin=1.4em, topsep=2pt]
+    \item Tampilkan slide dalam mode \textit{Full Screen} (16:9) dan gunakan kursor atau penunjuk layar setiap kali muncul tanda \cue{ARAHKAN KURSOR}.
+    \item Jaga jeda sekitar 1,5 detik saat pergantian slide dan saat estafet pemateri agar potongan audio terdengar bersih.
+    \item Hindari membaca teks di layar kata demi kata; gunakan naskah di bawah ini sebagai alur cerita lisan.
+\end{itemize}
+\end{cuebox}
+
+% ==============================================================================
+% BAGIAN 1: PEMATERI 1 (MUHAMAD YASIR NOVAL)
+% ==============================================================================
+\clearpage
+\section*{Bagian 1: Pengenalan, Persoalan \& Arsitektur Besar (Slide 1 s.d. 4)}
+
+\begin{slidescript}{Slide 1: Cover Presentasi}{\textasciitilde{}45 detik}{Muhamad Yasir Noval}{hero}{EmeraldCore}
+\begin{cuebox}
+\cue{TAMPILKAN SLIDE 1} \textbar{} \cue{ARAHKAN KURSOR} ke blok tangga kanan (\texttt{01 KAYU} hingga \texttt{04 BERLIAN}) saat menyebut progres mandiri agen.
+\end{cuebox}
+
+Assalamualaikum warahmatullahi wabarakatuh, selamat pagi dan salam sejahtera untuk Bapak Dr. Agus Komarudin, S.Kom., M.T., serta rekan-rekan sekalian.
+
+Pada kesempatan Ujian Tengah Semester mata kuliah AI-Agent ini, kami dari kelompok yang beranggotakan saya \keyterm{Muhamad Yasir Noval}, bersama rekan saya \keyterm{Arya Wijaya} dan \keyterm{Aji Kartiko Hartanto}, akan membedah sebuah teknologi AI Agent dari makalah ilmiah terkemuka berjudul \textit{"Voyager: An Open-Ended Embodied Agent with Large Language Models"} karya Guanzhi Wang dan tim dari NVIDIA, Caltech, UT Austin, Stanford, serta UW-Madison yang terbit di jurnal \textit{Transactions on Machine Learning Research} tahun 2024.
+
+Bayangkan pertanyaan sederhana ini: biasanya kita mengenal AI seperti ChatGPT hanya untuk menjawab pertanyaan lewat teks. Tetapi bagaimana jadinya jika otak bahasa besar seperti GPT-4 diberi "tubuh" di dalam dunia gim 3D \keyterm{Minecraft}, dilepas sendirian tanpa peta, tanpa panduan manusia, dan diminta bertahan hidup serta menguasai berbagai peralatan dari nol? Inilah kisah di balik \keyterm{Voyager}. Mari kita lihat alur pembahasannya di slide berikutnya.
+
+\begin{transitionbox}
+\cue{KLIK KE SLIDE 2}
+\end{transitionbox}
+\end{slidescript}
+
+\begin{slidescript}{Slide 2: Peta Presentasi \& Analogi Awam}{\textasciitilde{}65 detik}{Muhamad Yasir Noval}{analogi}{EmeraldCore}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} ke bilah kiri (\textit{Alur Pembahasan 3 Babak}), lalu pindah ke kotak krem \textit{Analogi Orang Awam} dan tiga kotak ringkasan di bawah.
+\end{cuebox}
+
+Presentasi berdurasi kurang dari 15 menit ini kami bagi ke dalam tiga babak yang terlihat di sisi kiri layar: pertama, pengenalan dan cakupan persoalan yang saya bawakan sendiri; kedua, pembedahan arsitektur lima pilar dan logika berpikir Voyager oleh Arya Wijaya; dan ketiga, contoh cara kerja nyata beserta bukti eksperimen yang akan ditutup oleh Aji Kartiko Hartanto.
+
+Supaya mudah dibayangkan oleh siapa pun, termasuk yang belum mendalami ilmu komputer, mari kita pakai analogi \keyterm{tukang kayu yang menulis buku resep}.
+
+AI gim pada umumnya seperti robot kaku yang harus berlatih jutaan kali hanya untuk menghafal kombinasi tombol maju dan pukul, lalu langsung bingung ketika dipindahkan ke ruangan baru. Sebaliknya, Voyager bekerja seperti petualang manusia yang cerdas. Ia mengamati isi tas dan keadaan sekitar, menentukan target masuk akal yang sesuai kemampuannya, lalu menuliskan "resep aksi" berupa \keyterm{kode JavaScript}. Setelah diuji dan berhasil, resep kode itu disimpan permanen ke dalam buku sakunya sendiri.
+
+Di bagian bawah slide terlihat tiga keunikan intinya: pertama, \keyterm{Gradient-Free}, artinya sistem belajar tanpa mengubah bobot jaringan saraf AI sehingga tidak perlu latihan ulang dari nol; kedua, \keyterm{Code as Actions}, artinya agen bertindak dengan menulis program utuh, bukan menekan tombol per milidetik; dan ketiga, hasilnya ia sanggup menemukan \keyterm{63 item unik}, yaitu 3,3 kali lebih banyak daripada agen pembanding hingga menembus level peralatan berlian.
+
+\begin{transitionbox}
+\cue{KLIK KE SLIDE 3}
+\end{transitionbox}
+\end{slidescript}
+
+\begin{slidescript}{Slide 3: Cakupan Persoalan Voyager}{\textasciitilde{}65 detik}{Muhamad Yasir Noval}{masalah}{EmeraldCore}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} ke empat baris bernomor merah (\texttt{01} s.d. \texttt{04}) di kiri secara berurutan, lalu sapu ke panel hijau di sebelah kanan.
+\end{cuebox}
+
+Lalu, cakupan persoalan apa saja yang sebenarnya diselesaikan oleh Voyager? Mengapa dunia 3D seperti Minecraft jauh lebih sulit dibandingkan gim catur? Pada kolom kiri terdapat empat tantangan utama dunia terbuka atau \textit{open-ended}:
+
+\keyterm{Pertama}, tidak ada tujuan tunggal. Dalam catur garis finisnya jelas, yaitu skakmat. Di Minecraft tidak ada skor akhir tetap; agen harus pandai menciptakan target eksplorasi baru sendiri sesuai isi tas dan lingkungan.
+
+\keyterm{Kedua}, rantai prasyarat yang sangat panjang, atau \textit{Tech Tree}. Untuk membuat satu beliung besi saja, agen harus menjalankan urutan ketat: menebang kayu, mengubahnya menjadi papan, merakit meja kerja, membuat beliung kayu, menggali batu, lalu melebur bijih besi di tungku. Jika satu langkah hilang, misi langsung gagal.
+
+\keyterm{Ketiga}, agen lama mudah lupa ketika berpindah situasi atau mengalami \textit{catastrophic forgetting}. \keyterm{Keempat}, kendali tombol mentah lewat klik mouse dan keyboard sangat rentan gagal ketika harus menyusun rencana jangka panjang.
+
+Di kolom sebelah kanan terangkum jawaban Voyager terhadap keempat masalah tersebut: agen mampu melakukan eksplorasi otonom tanpa pengawasan manusia lewat kurikulum bertahap; menguasai pohon teknologi dari kayu sampai berlian; membawa buku resep keahliannya langsung ke dunia baru secara \textit{zero-shot} tanpa latihan ulang; serta mampu membangun struktur 3D saat dibantu kritik visual manusia.
+
+\begin{transitionbox}
+\cue{KLIK KE SLIDE 4}
+\end{transitionbox}
+\end{slidescript}
+
+\begin{slidescript}{Slide 4: Cara Kerja Besar (3 Komponen)}{\textasciitilde{}65 detik}{Muhamad Yasir Noval}{arsitektur}{EmeraldCore}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} mengikuti arah panah pada gambar \textit{Figure 2} (kiri ke tengah ke bawah ke kanan), lalu ke tiga kotak ringkasan di bagian bawah.
+\end{cuebox}
+
+Sebelum masuk ke rincian lima pilar AI Agent, mari kita lihat peta besar arsitektur Voyager yang diambil langsung dari Figure 2 makalah ilmiahnya. Seluruh kecerdasan Voyager berputar dalam satu siklus tertutup yang menghubungkan tiga komponen utama.
+
+Di sebelah kiri ada \keyterm{Automatic Curriculum}, yang bisa kita bayangkan sebagai kompas pencari misi. Komponen ini membaca isi tas dan kondisi dunia lalu mengusulkan satu tugas berikutnya yang menantang namun realistis.
+
+Tugas itu dikirim ke bagian tengah, yaitu \keyterm{Iterative Prompting Mechanism}, yang berperan sebagai bengkel penulisan dan uji coba kode. Di sini GPT-4 menulis program JavaScript, mengirimkannya ke lingkungan Minecraft sebagai aksi, membaca balasan error atau umpan balik dunia, lalu mengecek apakah tugas sudah selesai lewat modul \keyterm{Self-Verification}.
+
+Jika berhasil, program tersebut langsung dikirim ke kolom kanan, yaitu \keyterm{Skill Library}, layaknya buku resep keahlian permanen yang terindeks vektor. Nantinya, saat menghadapi tugas baru yang lebih sulit, agen tinggal memanggil dan menggabungkan resep lama dari perpustakaan ini.
+
+Untuk membedah bagaimana komponen lingkungan, sensor, penggerak aksi, masukan data, hingga otaknya bekerja lebih rinci, penjelasan selanjutnya akan dilanjutkan oleh rekan saya, \keyterm{Arya Wijaya}. Silakan, Arya.
+
+\begin{transitionbox}
+\cue{ESTAFET PEMATERI KE 2: ARYA WIJAYA} \textbar{} \cue{KLIK KE SLIDE 5}
+\end{transitionbox}
+\end{slidescript}
+
+% ==============================================================================
+% BAGIAN 2: PEMATERI 2 (ARYA WIJAYA)
+% ==============================================================================
+\clearpage
+\section*{Bagian 2: Arsitektur 5 Pilar Agen \& Cara Penalaran (Slide 5 s.d. 8)}
+
+\begin{slidescript}{Slide 5: Bentuk Lingkungan \& Sensor Agen}{\textasciitilde{}70 detik}{Arya Wijaya}{env-sensor}{BlueCore}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} ke kotak atas kiri (\texttt{A. BENTUK LINGKUNGAN}), kotak bawah kiri (\texttt{B. SENSOR AGEN}), lalu tunjuk lingkaran radar 32 blok pada skematik di sebelah kanan.
+\end{cuebox}
+
+Terima kasih, Yasir. Baik Bapak Agus dan teman-teman, saya Arya Wijaya akan melanjutkan pembahasan dengan membedah lima komponen inti arsitektur AI Agent pada Voyager sesuai ketentuan tugas. Kita mulai dari dua poin pertama pada Slide 5.
+
+Pertama, \keyterm{A. Bentuk Lingkungan}. Voyager hidup di dunia 3D Minecraft yang dijalankan di atas simulator \keyterm{MineDojo} dan antarmuka \keyterm{Mineflayer JavaScript API}. Dalam taksonomi AI, lingkungan ini bersifat terbuka dan dinamis karena ada siklus siang-malam, beragam bioma seperti sungai dan hutan, serta makhluk hidup yang bergerak bebas. Selain itu, lingkungan bersifat parsial dan stokastik: agen tidak mengetahui isi peti atau posisi tambang sebelum mendekat dan membukanya. Sifatnya juga berkelanjutan atau \textit{persistent}, karena jika karakter bot mati di simulasi, ia bangkit kembali dengan isi tas yang tetap dipertahankan untuk kelanjutan belajar.
+
+Kedua, \keyterm{B. Sensor Agen}. Di sini ada fakta yang sering mengejutkan orang awam: \keyterm{Voyager sama sekali tidak memakai kamera atau penglihatan piksel layar seperti manusia!} Mengapa? Karena pada saat penelitian ini dibuat, API GPT-4 yang tersedia masih berbasis teks murni.
+
+Sebagai gantinya, seperti terlihat pada skematik radar di kanan, sensornya adalah \keyterm{Mineflayer Bot API Reader} yang memindai seluruh data internal gim secara langsung dalam radius \keyterm{32 blok} di sekitar karakter, termasuk kondisi tubuh, isi 36 slot tas, daftar makhluk atau peti di sekitar, serta mendengarkan log pesan \texttt{bot.chat()}.
+
+\begin{transitionbox}
+\cue{KLIK KE SLIDE 6}
+\end{transitionbox}
+\end{slidescript}
+
+\begin{slidescript}{Slide 6: Masukan Percept \& Penggerak Actuator}{\textasciitilde{}70 detik}{Arya Wijaya}{percept-actuator}{BlueCore}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} ke panel krem kiri (\texttt{D. PERCEPT}), blok \textit{Warm-up Schedule} di kiri bawah, lalu ikuti panah tengah menuju panel gelap kanan (\texttt{C. ACTUATOR}).
+\end{cuebox}
+
+Dari hasil pembacaan sensor tersebut, kita beralih ke komponen \keyterm{D. Percept}, yaitu format data yang benar-benar masuk ke otak agen. Percept bukanlah gambar tangkapan layar, melainkan ringkasan teks terstruktur dari tiga sumber: pertama, status agen saat ini seperti bioma \texttt{river}, waktu \texttt{day}, koordinat posisi, isi tas, blok dalam radius 32 meter, darah serta rasa lapar bernilai 0 sampai 20; kedua, umpan balik pesan gim lewat \texttt{bot.chat()}, contohnya pemberitahuan kekurangan bahan; dan ketiga, pesan \textit{Execution Error} apabila program mengalami galat.
+
+Ada desain yang sangat cerdas pada kotak kiri bawah, yaitu \keyterm{Warm-up Schedule}. Peneliti tidak langsung membanjiri otak agen dengan seluruh data di awal permainan. Saat tugas masih sedikit, agen hanya menerima daftar tas inti, peralatan, blok sekitar, dan posisi. Baru setelah 15 tugas tercapai, informasi jam, darah, dan rasa lapar ikut dibuka.
+
+Setelah berpikir, bagaimana agen bertindak? Itulah komponen \keyterm{C. Actuator} di panel gelap sebelah kanan. Berbeda dengan agen yang menekan tombol W-A-S-D atau mengklik mouse, actuator Voyager memakai konsep \keyterm{Code as Actions}. Otak mengeluarkan fungsi JavaScript lengkap menggunakan delapan \textit{Control Primitives} utama, seperti \texttt{exploreUntil}, \texttt{mineBlock}, \texttt{craftItem}, \texttt{smeltItem}, \texttt{placeItem}, dan \texttt{killMob}. Analogi mudahnya: alih-alih menggerakkan setiap jari pekerja satu per satu, kita cukup memberi mandor perintah kerja yang jelas untuk dikerjakan sampai selesai.
+
+\begin{transitionbox}
+\cue{KLIK KE SLIDE 7}
+\end{transitionbox}
+\end{slidescript}
+
+\begin{slidescript}{Slide 7: Bagian E (Otak yang Dipakai)}{\textasciitilde{}70 detik}{Arya Wijaya}{brain}{BlueCore}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} ke panel hitam besar di kiri (\texttt{GPT-4}), lalu turun berurutan ke kotak biru kanan atas (\texttt{GPT-3.5-turbo}) dan kotak terakota kanan bawah (\texttt{Vector Skill DB}).
+\end{cuebox}
+
+Selanjutnya adalah komponen kelima yang paling vital, yaitu \keyterm{E. Otak yang Dipakai}. Agar kecerdasannya kuat bernalar namun tidak boros biaya komputasi, Voyager membagi tugas otaknya kepada tiga mesin kecerdasan yang saling bekerja sama.
+
+Di panel kiri yang gelap berdiri otak utamanya, yaitu model bahasa besar \keyterm{GPT-4} versi \texttt{gpt-4-0314}. GPT-4 memikul tiga tanggung jawab terberat sekaligus: menjadi perancang kurikulum yang memilih misi berurutan dengan suhu rendah agar kreatif sekaligus terukur; menjadi programmer yang menulis dan menambal kode JavaScript; serta menjadi \keyterm{Critic}, yaitu instansi GPT-4 terpisah untuk mengaudit apakah misi benar-benar berhasil. Pada uji ablasi makalah, mengganti pembuat kode menjadi GPT-3.5 membuat perolehan item unik merosot tajam hingga 5,7 kali lebih sedikit dibandingkan GPT-4.
+
+Namun karena biaya API GPT-4 itu 15 kali lebih mahal daripada GPT-3.5, tugas bantu yang lebih ringan didelegasikan ke \keyterm{GPT-3.5-turbo} di kanan atas, yakni untuk tanya-jawab aturan gim secara mandiri dan meringkas fungsi kode menjadi deskripsi singkat.
+
+Sementara di kanan bawah adalah memori jangka panjangnya berupa \keyterm{text-embedding-ada-002} bersama database vektor \keyterm{Chroma}. Setiap deskripsi skill diubah menjadi indeks vektor sehingga agen bisa memanggil kembali lima keahlian teratas yang paling relevan sebagai bahan bangunan tugas baru. Di sinilah kunci pembelajaran seumur hidupnya: murni \textit{in-context learning} tanpa perlu melatih ulang bobot model saraf.
+
+\begin{transitionbox}
+\cue{KLIK KE SLIDE 8}
+\end{transitionbox}
+\end{slidescript}
+
+\begin{slidescript}{Slide 8: Cara Penalaran AI Agent}{\textasciitilde{}65 detik}{Arya Wijaya}{reasoning}{BlueCore}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} ke tiga kotak horizontal di kiri (\texttt{TAHAP 1} sampai \texttt{TAHAP 3}), lalu sorot tiga angka penurunan di kolom kanan (\texttt{-93\%}, \texttt{-73\%}, \texttt{<= 4x}).
+\end{cuebox}
+
+Setelah mengenal seluruh struktur anatominya, mari kita jawab butir kelima tugas UTS: \keyterm{bagaimana cara penalaran AI Agent ini bekerja?} Pada Slide 8, logika berpikir Voyager berjalan dalam tiga lapisan.
+
+Pada \keyterm{Tahap 1: Penalaran Eksploratif}, sebelum memutuskan misi, GPT-4 diminta berpikir bertahap memakai teknik \textit{Chain-of-Thought}. Agen menalar kondisi isi tas dan bioma terlebih dahulu, lalu memilih target yang tingkat kesulitannya sedikit di atas kemampuan saat ini, sehingga tidak konyol langsung mengejar berlian ketika masih bertangan kosong.
+
+Pada \keyterm{Tahap 2: Penalaran Komposisional}, sebelum menulis kode panjang, agen menanyakan keahlian lama yang relevan dari Skill Library, lalu menyusun langkah demi langkah dengan menggabungkan fungsi yang sudah ada, misalnya menggabungkan fungsi membuat pedang batu dan perisai menjadi keahlian bertarung melawan zombie.
+
+Pada \keyterm{Tahap 3: Penalaran Reflektif}, setiap kali program selesai dijalankan, agen memeriksa hasil chat gim, log error JavaScript, dan putusan Critic. Jika gagal, agen menjelaskan sendiri penyebab kesalahan dari putaran sebelumnya dan merevisi kode hingga maksimal \keyterm{empat kali putaran}.
+
+Seberapa penting alur berpikir ini? Panel kanan menunjukkan hasil uji ablasi dari Section 3.4 makalah: jika kurikulum otomatis diganti acak, item yang ditemukan anjlok \keyterm{93 persen}. Dan jika modul verifikasi kritik dilepas, penemuan turun \keyterm{73 persen}. Untuk melihat bagaimana semua teori penalaran ini bekerja pada kejadian nyata di gim Minecraft, silakan dilanjutkan oleh rekan saya, \keyterm{Aji Kartiko Hartanto}.
+
+\begin{transitionbox}
+\cue{ESTAFET PEMATERI KE 3: AJI KARTIKO HARTANTO} \textbar{} \cue{KLIK KE SLIDE 9}
+\end{transitionbox}
+\end{slidescript}
+
+% ==============================================================================
+% BAGIAN 3: PEMATERI 3 (AJI KARTIKO HARTANTO)
+% ==============================================================================
+\clearpage
+\section*{Bagian 3: Contoh Kerja, Evaluasi \& Penutup (Slide 9 s.d. 12)}
+
+\begin{slidescript}{Slide 9: Contoh Cara Kerja: Perbaikan Diri (1/2)}{\textasciitilde{}70 detik}{Aji Kartiko Hartanto}{example1}{RustAccent}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} ke sisi kiri gambar \textit{Figure 5} (\texttt{Environment Feedback}) berpasangan dengan kotak \textit{Kasus A}, lalu ke sisi kanan gambar (\texttt{Execution Error}) berpasangan dengan kotak \textit{Kasus B}.
+\end{cuebox}
+
+Terima kasih, Arya. Saya Aji Kartiko Hartanto akan menutup presentasi dengan menunjukkan contoh nyata cara AI Agent ini bekerja, membandingkan kinerjanya, serta meninjau keterbatasannya secara jujur.
+
+Di Slide 9 terpampang cuplikan eksperimen asli dari \keyterm{Figure 5} makalah, yang membuktikan bagaimana Voyager mengoreksi kesalahannya sendiri.
+
+Mari kita lihat \keyterm{Kasus A} di sisi kiri. Agen mendapat misi membuat sekop batu atau \texttt{stone\_shovel}. Pada percobaan pertama, program gagal karena stok bahan kurang, lalu sistem gim membalas lewat \texttt{bot.chat()} bahwa agen membutuhkan dua papan kayu lagi dan dua tongkat lagi. Begitu menerima pesan umpan balik tersebut, GPT-4 langsung menalar: ia menyisipkan pengecekan jumlah papan pada inventaris, memerintahkan bot menebang kayu akasia, mengolahnya menjadi papan dan tongkat, baru merakit sekop batu hingga sukses.
+
+Sekarang lihat \keyterm{Kasus B} di sisi kanan. Agen diminta membuat kapak dari pohon akasia. Karena berhalusinasi, GPT-4 mengira ada item bernama \texttt{acacia\_axe}, padahal di Minecraft nama resminya hanya \texttt{wooden\_axe}. Saat kode dijalankan, JavaScript langsung melempar pesan \textit{Execution Error} tepat di baris ke-18. Agen membaca pesan error itu, menyadari kesalahannya, mengganti nama fungsi dan item menjadi \texttt{wooden\_axe}, menjalankan ulang hingga berhasil, lalu menyimpannya ke Skill Library.
+
+\begin{transitionbox}
+\cue{KLIK KE SLIDE 10}
+\end{transitionbox}
+\end{slidescript}
+
+\begin{slidescript}{Slide 10: Progres Kurikulum \& Kolaborasi 3D (2/2)}{\textasciitilde{}60 detik}{Aji Kartiko Hartanto}{example2}{RustAccent}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} melintasi 4 kartu berurutan di atas (\texttt{1} hingga \texttt{4}), lalu tunjuk gambar progres bangunan kiri ke kanan pada galeri \textit{Figure 10} di bagian bawah.
+\end{cuebox}
+
+Selain contoh perbaikan error kode, Slide 10 menunjukkan contoh cara kerja \keyterm{Automatic Curriculum} dalam merespons situasi dunia nyata dari \keyterm{Figure 3} makalah, yang terlihat pada empat kotak di bagian atas.
+
+Ketika di tas sudah ada batu dan kayu, agen menalar bahwa saatnya meningkatkan alat dengan target membuat satu beliung batu. Ketika berada di bioma sungai dan memegang pancing, agen memutuskan misi memancing ikan. Saat indikator lapar menyentuh angka 0 dari 20 dan terlihat ada babi di dekatnya, prioritasnya langsung beralih memburu makanan. Lalu ketika malam tiba sementara ia sudah memegang pedang batu dan perisai, barulah agen berani mengambil misi melawan zombie.
+
+Kemudian di bagian bawah terlihat bukti eksperimen yang sangat menarik dari \keyterm{Figure 10}. Ingat bahwa Voyager asli tidak mempunyai mata kamera untuk menilai bentuk 3D. Namun ketika peneliti meminta manusia berperan menjadi pemberi kritik visual secara bertahap dari kiri ke kanan, Voyager mampu menafsirkan masukan spasial tersebut ke dalam kode untuk membangun sebuah \keyterm{Nether Portal} lengkap hingga rumah berdinding kayu dan jendela.
+
+\begin{transitionbox}
+\cue{KLIK KE SLIDE 11}
+\end{transitionbox}
+\end{slidescript}
+
+\begin{slidescript}{Slide 11: Bukti Eksperimen \& Perbandingan Agen}{\textasciitilde{}65 detik}{Aji Kartiko Hartanto}{results}{RustAccent}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} ke garis oranye paling atas pada grafik \textit{Figure 1}, lalu ke baris hijau \textit{Voyager (Paper)} pada tabel kanan, serta tiga kartu metrik gelap di kanan bawah.
+\end{cuebox}
+
+Seberapa efektif arsitektur Voyager dibandingkan pendekatan AI Agent lain? Di Slide 11, para peneliti menguji Voyager melawan tiga agen populer, yaitu \keyterm{ReAct}, \keyterm{Reflexion}, dan \keyterm{AutoGPT}, masing-masing diberi batas maksimal 160 iterasi prompting dalam tiga kali percobaan.
+
+Pada grafik \keyterm{Figure 1} di sebelah kiri, garis oranye milik Voyager naik konsisten jauh di atas kompetitor hingga mengumpulkan \keyterm{63 item unik}, atau 3,3 kali lebih banyak daripada agen pembanding. Selain itu pada Figure 7, Voyager tercatat mampu menjelajahi peta sejauh 2,3 kali lebih luas melintasi berbagai bioma.
+
+Sekarang perhatikan \keyterm{Tabel 1} di kanan atas. Agen ReAct dan Reflexion gagal total membuka alat dasar sekalipun dalam 160 iterasi. AutoGPT butuh rata-rata 92 iterasi hanya untuk membuka alat kayu. Sebaliknya, Voyager hanya memerlukan rata-rata \keyterm{6 iterasi} atau 15,3 kali lebih cepat, menuntaskan alat batu dalam 11 iterasi, alat besi dalam 21 iterasi, dan menjadi satu-satunya metode yang sanggup menembus level \keyterm{Diamond Tool}. Bahkan saat diuji \textit{Zero-Shot} di dunia baru yang belum pernah dilihat untuk tugas seperti membuat Golden Sword dan Compass, Voyager sukses 3 dari 3 percobaan, sementara semua pesaing gagal nol persen.
+
+\begin{transitionbox}
+\cue{KLIK KE SLIDE 12}
+\end{transitionbox}
+\end{slidescript}
+
+\begin{slidescript}{Slide 12: Keterbatasan Nyata \& Kesimpulan}{\textasciitilde{}60 detik}{Aji Kartiko Hartanto}{closing}{RustAccent}
+\begin{cuebox}
+\cue{ARAHKAN KURSOR} ke kolom kiri (3 keterbatasan oranye), lalu pindah ke kolom kanan (3 intisari hijau), dan tutup dengan salam bersama.
+\end{cuebox}
+
+Sebagai penutup presentasi, makalah ilmiah Voyager juga menyampaikan tiga keterbatasan nyata di Section 4 secara terbuka di sisi kiri layar. Pertama, belum adanya penglihatan visual asli membuat agen tidak bisa mengevaluasi kerapian bentuk bangunan 3D sendirian. Kedua, biaya API GPT-4 masih mahal, sekitar 15 kali lebih tinggi dibanding GPT-3.5, meski ke depan model open-source yang lebih ringan berpotensi menekan biaya ini. Ketiga, sesekali masih muncul halusinasi, misalnya mengusulkan barang yang tidak ada seperti \textit{copper sword} atau mencoba memakai batu bulat sebagai bahan bakar tungku.
+
+Namun di balik keterbatasan tersebut, ada tiga intisari utama bagi kita semua dalam mempelajari AI Agent, sebagaimana terangkum di sisi kanan: mengubah keadaan dunia menjadi laporan teks yang rapi (\keyterm{Percept}) lalu mengeksekusi aksi lewat fungsi program (\keyterm{Actuator Code as Actions}) terbukti jauh lebih presisi daripada mengklik tombol mentah; memadukan LLM dengan \keyterm{Skill Library} berbasis vektor memungkinkan agen belajar seumur hidup tanpa training ulang bobot model; serta menggabungkan kurikulum otomatis dengan kritik mandiri membuat agen tangguh menghadapi dunia yang serba tidak pasti.
+
+Demikian pemaparan kelompok kami mengenai arsitektur dan cara kerja Voyager. Terima kasih atas perhatian Bapak Dr. Agus Komarudin dan teman-teman sekalian. Wassalamualaikum warahmatullahi wabarakatuh.
+
+\begin{transitionbox}
+\cue{TAHAN SLIDE PENUTUP 2 s.d. 3 DETIK LALU AKHIRI REKAMAN}
+\end{transitionbox}
+\end{slidescript}
+
+% ==============================================================================
+% LAMPIRAN MINI: GLOSARIUM PELAFALAN & PADANAN AWAM
+% ==============================================================================
+\clearpage
+\section*{Lampiran: Panduan Pelafalan \& Penjelasan Cepat}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Istilah di Slide} & \textbf{Cara Baca Praktis} & \textbf{Penjelasan 1 Kalimat untuk Orang Awam} \\
+\midrule
+Voyager & \textit{Vo-ye-jer} & Penjelajah otonom; nama agen AI buatan tim Wang dkk. (2024). \\
+Embodied Agent & \textit{Em-bo-did E-jen} & Agen AI yang punya "tubuh" dan bertindak langsung di lingkungan fisik/virtual. \\
+Open-Ended & \textit{O-pen En-ded} & Dunia terbuka tanpa skor menang-kalah tunggal, terus berkembang. \\
+Percept & \textit{Per-sept} & Data hasil tangkapan sensor yang sudah dirapikan untuk dibaca otak agen. \\
+Actuator & \textit{Ak-tu-a-tor} & Alat penggerak agen; pada Voyager berupa fungsi kode JavaScript. \\
+Gradient-Free & \textit{Gre-di-en Fri} & Agen menjadi pintar lewat memori dan prompt, tanpa melatih ulang jaringan saraf. \\
+Catastrophic Forgetting & \textit{Ka-tas-tro-fik For-ge-ting} & Penyakit AI lama yang melupakan keahlian lama ketika mempelajari hal baru. \\
+Zero-Shot & \textit{Zi-ro Syot} & Langsung berhasil mengerjakan tugas baru di dunia baru tanpa latihan tambahan. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
